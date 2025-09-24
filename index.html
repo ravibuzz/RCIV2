@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interativo de Medicina</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .option-btn {
+            transition: all 0.2s ease-in-out;
+        }
+        .option-btn:hover:not(.disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .feedback-enter {
+            max-height: 0;
+            opacity: 0;
+            transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
+            overflow: hidden;
+        }
+        .feedback-enter-active {
+            max-height: 1000px; /* valor alto para permitir expansão */
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+
+    <header class="bg-slate-800 text-white p-6 shadow-lg sticky top-0 z-10">
+        <div class="container mx-auto max-w-4xl flex justify-between items-center">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold">Quiz Avançado de Medicina</h1>
+                <p class="text-slate-300">Sepsis e Ginecologia/Obstetrícia</p>
+            </div>
+            <div class="text-right">
+                <div id="score" class="text-lg font-semibold bg-slate-700 px-4 py-2 rounded-lg">Acertos: 0 / 0</div>
+                 <button id="reset-btn" class="mt-2 text-sm text-slate-300 hover:text-white transition-colors">Recomeçar</button>
+            </div>
+        </div>
+    </header>
+
+    <main id="quiz-container" class="container mx-auto max-w-4xl p-4 md:p-8">
+        <!-- As questões serão inseridas aqui pelo JavaScript -->
+    </main>
+
+    <footer class="text-center p-4 text-slate-500 text-sm">
+        <p>Gerado para fins educacionais.</p>
+    </footer>
+
+    <script>
+    const quizData = [
+        // PARTE 1: IDOSA COM SEPSE
+        {
+            section: "PARTE 1: IDOSA COM SEPSE",
+            subsection: "Subtema: Definições, Diagnóstico e Escores (SIRS, Sepse-3, SOFA, qSOFA)",
+            question: "1. Um paciente de 72 anos, diabético, é admitido na emergência com história de tosse produtiva e febre há 3 dias. Ao exame, apresenta-se confuso (Glasgow 13), com FR de 24 irpm e PA de 95/60 mmHg. Temperatura de 38.5°C e FC de 110 bpm. Qual das seguintes afirmações descreve com maior precisão o estado do paciente e a conduta inicial recomendada segundo os critérios atuais?",
+            options: [
+                "O paciente apresenta SIRS, mas não Sepse, pois a disfunção orgânica não foi confirmada por exames laboratoriais. A conduta é iniciar hidratação e aguardar hemoculturas.",
+                "O paciente preenche critérios para Sepse (qSOFA ≥ 2) e a conduta imediata é o cálculo do SOFA completo para confirmar o diagnóstico antes de qualquer intervenção.",
+                "O paciente apresenta Choque Séptico, pois tem hipotensão. A conduta é iniciar imediatamente vasopressores, como a adrenalina.",
+                "O paciente preenche critérios para Sepse (qSOFA = 3) e alto risco de evolução desfavorável. A conduta é iniciar o \"pacote de 1ª hora\", incluindo coleta de culturas, antibioticoterapia de largo espectro e ressuscitação volêmica."
+            ],
+            correct: 3,
+            feedback: [
+                "Incorreto. O paciente já apresenta disfunção orgânica clinicamente evidente (alteração do nível de consciência - Glasgow 13), o que, junto com a infecção suspeita, já caracteriza sepse. Adiar a conduta seria prejudicial.",
+                "Incorreto. Embora o cálculo do SOFA completo seja importante para avaliar a extensão da disfunção orgânica, a intervenção terapêutica (o pacote de 1ª hora) não deve ser adiada para aguardar sua realização. A suspeita clínica baseada no qSOFA alto já demanda ação imediata.",
+                "Incorreto. O diagnóstico de choque séptico requer hipotensão PERSISTENTE após reposição volêmica adequada ou um nível de lactato > 2 mmol/L. A hipotensão inicial isolada não define choque séptico. Além disso, a adrenalina não é o vasopressor de primeira escolha.",
+                "Correto. O paciente tem um qSOFA de 3 (Glasgow < 15, FR ≥ 22, PAS ≤ 100), indicando alto risco de mortalidade e o diagnóstico clínico de Sepse. A conduta correta e baseada em evidências é a aplicação imediata do \"Surviving Sepsis Campaign Bundle\" de 1 hora."
+            ]
+        },
+        {
+            question: "2. Uma paciente de 65 anos está no 3º dia de pós-operatório de uma colectomia por neoplasia. Apresenta-se taquicárdica (105 bpm), taquipneica (22 irpm), com temperatura de 37.9°C e leucocitose de 14.000/mm³. Seu débito urinário está em 0.4 mL/kg/h nas últimas 6 horas e a creatinina subiu de 0.8 para 1.5 mg/dL. A pressão arterial está 110/70 mmHg. Segundo o Sepsis-3, qual é o diagnóstico MAIS provável?",
+            options: [
+                "SIRS de origem não infecciosa, relacionada ao estresse cirúrgico.",
+                "Sepse, confirmada pela suspeita de infecção e um aumento agudo no escore SOFA de pelo menos 2 pontos (disfunção renal).",
+                "Choque séptico em fase inicial, compensado, indicado pela disfunção renal.",
+                "Insuficiência renal aguda de origem pré-renal, sem evidências suficientes para diagnóstico de sepse."
+            ],
+            correct: 1,
+            feedback: [
+                "Incorreto. Embora o estresse cirúrgico cause SIRS, a presença de uma nova e clara disfunção orgânica (renal) em um contexto de alto risco para infecção (pós-operatório abdominal) torna Sepse o diagnóstico mais provável.",
+                "Correto. A paciente tem um foco infeccioso suspeito (pós-operatório) e apresenta clara evidência de disfunção orgânica aguda: a disfunção renal (aumento > 0.3 mg/dL na creatinina e débito urinário baixo). Isso representa um aumento de pelo menos 2 pontos no SOFA, fechando o diagnóstico de Sepse.",
+                "Incorreto. Não há hipotensão persistente necessitando de vasopressor para definir choque séptico. A disfunção orgânica isolada, sem colapso circulatório, define Sepse, não Choque Séptico.",
+                "Incorreto. A insuficiência renal é evidente, mas atribuí-la apenas a uma causa pré-renal e ignorar o contexto infeccioso e inflamatório sistêmico seria subestimar a gravidade do quadro. O conjunto de achados aponta fortemente para Sepse."
+            ]
+        },
+        {
+            question: "3. Um médico utiliza o escore NEWS para triagem de pacientes em uma enfermaria. Um paciente com DPOC conhecido apresenta FR de 24 irpm, SatO₂ de 93% em ar ambiente, FC de 95 bpm, PA sistólica de 115 mmHg, temperatura de 37.1°C e está alerta. Seu NEWS score é elevado. Qual a principal crítica ao uso do NEWS neste cenário específico para suspeita de Sepse?",
+            options: [
+                "O NEWS é menos sensível que o qSOFA para detectar deterioração clínica geral.",
+                "O NEWS pode gerar falso-positivos em pacientes com doenças crônicas que alteram os parâmetros basais, como o DPOC.",
+                "O NEWS não inclui a avaliação do nível de consciência, um componente crítico do qSOFA.",
+                "O NEWS é uma ferramenta complexa demais para ser aplicada fora de um ambiente de UTI."
+            ],
+            correct: 1,
+            feedback: [
+                "Incorreto. Na verdade, o NEWS é geralmente mais sensível que o qSOFA, pois avalia mais parâmetros fisiológicos. Sua desvantagem é a menor especificidade.",
+                "Correto. A principal crítica ao NEWS é sua menor especificidade para Sepse, especialmente em pacientes com comorbidades. Pacientes com DPOC podem ter taquipneia e dessaturação basais, elevando o NEWS sem que haja uma deterioração aguda infecciosa, gerando 'falsos alarmes'.",
+                "Incorreto. O NEWS moderno (NEWS2) inclui a avaliação do nível de consciência (escala ACVPU - Alerta, Confusão, Voz, Dor, Inconsciente), que é um de seus componentes.",
+                "Incorreto. O NEWS foi projetado exatamente para o uso fora da UTI, em enfermarias e departamentos de emergência, como uma ferramenta padronizada e simples para detectar a deterioração do paciente precocemente."
+            ]
+        },
+        // ... more questions from section 1
+        {
+            subsection: "Subtema: Fisiopatologia da Sepse e Choque",
+            question: "1. Na fisiopatologia do choque séptico, a vasodilatação sistêmica profunda é um evento central. Qual mediador inflamatório é o principal responsável por essa vasodilatação descontrolada, levando à queda da resistência vascular periférica?",
+            options: [
+                "Cortisol, liberado em resposta ao estresse.",
+                "Histamina, liberada por mastócitos.",
+                "Óxido Nítrico (NO), induzido por citocinas e endotoxinas.",
+                "Angiotensina II, como parte de uma resposta compensatória falha."
+            ],
+            correct: 2,
+            feedback: [
+                "Incorreto. O cortisol tem efeitos complexos, mas sua principal ação vascular é permissiva para as catecolaminas, ou seja, ajuda a manter o tônus vascular, não sendo um vasodilatador primário na sepse.",
+                "Incorreto. A histamina causa vasodilatação, mas sua ação é mais proeminente em reações alérgicas agudas (choque anafilático) e é mais transitória. No choque séptico, o principal mediador é outro.",
+                "Correto. O Óxido Nítrico (NO), via sua isoforma induzível (iNOS), é o principal mediador da vasodilatação profunda e sustentada no choque séptico. Sua produção massiva leva ao relaxamento do músculo liso vascular e à queda catastrófica da resistência vascular periférica.",
+                "Incorreto. A Angiotensina II é um potente vasoconstritor. Na sepse, o sistema renina-angiotensina-aldosterona é ativado como tentativa de compensar a hipotensão, mas essa resposta é insuficiente para superar a vasodilatação maciça."
+            ]
+        },
+        // ... more questions from section 2
+         {
+            question: "2. Um paciente em choque séptico apresenta extremidades frias, tempo de enchimento capilar de 5 segundos e lactato de 6 mmol/L, apesar de uma Pressão Arterial Média (PAM) de 70 mmHg com noradrenalina. Qual fenômeno fisiopatológico melhor explica a persistência da hipoperfusão tecidual mesmo com uma PAM aparentemente adequada?",
+            options: [
+                "Disfunção microcirculatória, com formação de microtrombos e shunts que impedem a chegada de oxigênio às células.",
+                "Insuficiência adrenal relativa, impedindo uma resposta vasoconstritora eficaz.",
+                "Excesso de ressuscitação volêmica, causando hemodiluição e edema intersticial.",
+                "Miocardiopatia séptica severa, com queda acentuada do débito cardíaco."
+            ],
+            correct: 0,
+            feedback: [
+                "Correto. Este cenário ilustra um conceito crucial: a macro-hemodinâmica (PAM) pode estar normalizada, mas a microcirculação pode permanecer em choque. A disfunção microcirculatória na sepse envolve a formação de microtrombos e má distribuição do fluxo, fazendo com que o sangue oxigenado não chegue efetivamente aos tecidos, explicando a hipoperfusão persistente.",
+                "Incorreto. A insuficiência adrenal relativa contribuiria para a necessidade de vasopressores, mas não explica diretamente a dissociação entre uma PAM normal e a hipoperfusão tecidual persistente.",
+                "Incorreto. Embora o excesso de volume possa causar edema e piorar a oxigenação, a causa primária da hipoperfusão persistente com PAM normalizada é a falha na distribuição do fluxo em nível microvascular.",
+                "Incorreto. A miocardiopatia séptica pode coexistir e contribuir para o quadro, mas a descrição clássica de uma PAM 'normal' com sinais clínicos de má perfusão periférica (pele fria, TEC lento, hiperlactatemia) aponta diretamente para a falha na microcirculação como o fenômeno principal."
+            ]
+        },
+
+        // PARTE 2: PRÉ-NATAL DE RISCO
+        {
+            section: "PARTE 2: PRÉ-NATAL DE RISCO",
+            subsection: "Subtema: Infecções Congênitas (Toxoplasmose, HIV, GBS)",
+            question: "1. Uma gestante de 10 semanas, assintomática, realiza sorologias de rotina que revelam: Toxoplasmose IgG positivo e IgM positivo. Qual é a conduta MAIS apropriada e imediata para esclarecer o risco de transmissão vertical?",
+            options: [
+                "Iniciar imediatamente o esquema tríplice (Pirimetamina + Sulfadiazina + Ácido Folínico), pois a infecção aguda está confirmada.",
+                "Tranquilizar a gestante, pois a presença de IgG confere imunidade e o IgM pode ser residual, não havendo risco.",
+                "Solicitar um Teste de Avidez de IgG para Toxoplasmose para diferenciar uma infecção recente (baixa avidez) de uma infecção passada (alta avidez).",
+                "Iniciar Espiramicina e solicitar uma ultrassonografia morfológica para buscar sinais de infecção fetal, como calcificações intracranianas."
+            ],
+            correct: 2,
+            feedback: [
+                "Incorreto. O esquema tríplice é teratogênico no primeiro trimestre e só deve ser iniciado se a infecção aguda for confirmada e, idealmente, após o período de organogênese ou com infecção fetal comprovada. Iniciar sem confirmação é uma conduta inadequada.",
+                "Incorreto. Tranquilizar a gestante seria perigoso, pois o resultado pode, sim, representar uma infecção aguda, que confere alto risco ao feto. A possibilidade de IgM residual não pode ser assumida sem uma investigação adicional.",
+                "Correto. O cenário de IgG e IgM positivos é uma dúvida diagnóstica clássica. O Teste de Avidez de IgG é a ferramenta-chave para resolver essa dúvida. Baixa avidez confirmaria infecção recente, enquanto alta avidez a descartaria, guiando toda a conduta subsequente.",
+                "Incorreto. Iniciar a Espiramicina antes de confirmar a infecção aguda não é o ideal, e a ultrassonografia raramente mostrará alterações tão precocemente. A prioridade é confirmar o tempo da infecção com o teste de avidez."
+            ]
+        },
+        // ... more questions from section 4
+        {
+            subsection: "Subtema: Distúrbios Hipertensivos (Pré-eclâmpsia, HELLP, Eclâmpsia)",
+            question: "1. A etiofisiopatologia da pré-eclâmpsia é complexa, mas tem como evento primário uma falha no processo de placentação. Qual é a consequência direta e inicial desta placentação anormal?",
+            options: [
+                "Invasão trofoblástica excessiva das artérias espiraladas, levando a um fluxo sanguíneo de baixa resistência e alta pressão.",
+                "Formação inadequada das vilosidades coriônicas, resultando em insuficiência hormonal da placenta.",
+                "Remodelamento incompleto das artérias espiraladas, que permanecem vasos de alta resistência, levando à isquemia e hipóxia placentária.",
+                "Uma resposta imune materna atenuada ao tecido trofoblástico, permitindo uma placentação profunda demais."
+            ],
+            correct: 2,
+            feedback: [
+                "Incorreto. O problema na pré-eclâmpsia é o oposto: uma invasão trofoblástica INSUFICIENTE, não excessiva. O fluxo sanguíneo resultante é de ALTA resistência, não baixa.",
+                "Incorreto. Embora a função placentária como um todo seja comprometida, a questão hormonal não é o evento primário. A falha primária é vascular e de perfusão.",
+                "Correto. Este é o ponto central da fisiopatologia. As artérias espiraladas não são adequadamente remodeladas, falhando em se transformar em vasos de baixa resistência. Isso causa má perfusão crônica da placenta, que, em resposta, libera fatores patogênicos na circulação materna.",
+                "Incorreto. Acredita-se que a pré-eclâmpsia envolva uma resposta imune materna inadequada, mas não atenuada no sentido de permitir uma invasão mais profunda. A falha na interação imune contribui para a invasão superficial e defeituosa."
+            ]
+        },
+        // ... more questions from section 5
+        {
+            subsection: "Subtema: Comorbidades e Fisiologia Materno-Fetal",
+            question: "1. Uma gestante com hipertensão arterial crônica (HAS) apresenta um feto com crescimento abaixo do percentil 10 para a idade gestacional. Uma gestante com diabetes mellitus gestacional (DMG) não controlado apresenta um feto com crescimento acima do percentil 90. Qual a base fisiopatológica que explica essa diferença (bebê PIG na HAS e GIG no DMG)?",
+            options: [
+                "Na HAS, a vasoconstrição leva à insuficiência placentária e restrição de crescimento; no DMG, a hiperglicemia materna leva à hiperinsulinemia fetal, que é um estado anabólico.",
+                "Na HAS, o uso de Metildopa causa restrição de crescimento; no DMG, a glicose atua como hormônio de crescimento direto no feto.",
+                "Na HAS, há hemodiluição, nutrindo menos o feto; no DMG, há hemoconcentração, nutrindo-o mais.",
+                "Na HAS, o feto desenvolve resistência aos nutrientes; no DMG, o feto tem uma absorção aumentada de todos os nutrientes maternos."
+            ],
+            correct: 0,
+            feedback: [
+                "Correto. A hipertensão compromete o fluxo sanguíneo para a placenta (insuficiência placentária), restringindo a oferta de nutrientes e resultando em um bebê PIG. No diabetes, a glicose materna em excesso atravessa a placenta, fazendo o feto produzir muita insulina, que é um potente hormônio de crescimento, resultando em um bebê GIG.",
+                "Incorreto. A Metildopa é considerada segura e não é uma causa primária de restrição de crescimento; a doença de base (HAS) é a causa. A glicose não é um hormônio de crescimento, mas sim o substrato que leva à produção do hormônio de crescimento fetal (insulina).",
+                "Incorreto. A pré-eclâmpsia (uma forma de HAS gestacional) está associada à hemoconcentração, não hemodiluição. Esta alternativa inverte os conceitos.",
+                "Incorreto. A fisiopatologia não envolve resistência ou absorção aumentada de nutrientes pelo feto de forma generalizada, mas sim a disponibilidade de substratos (limitada na HAS, excessiva no DMG) e a resposta hormonal fetal (especificamente à insulina)."
+            ]
+        }
+    ];
+
+    // Adicionando as questões faltantes com base na estrutura
+    const allQuestions = [
+        quizData[0], quizData[1], quizData[2],
+        { question: "4. Ao avaliar um paciente com suspeita de infecção, um médico constata uma Frequência Respiratória de 20 irpm, um Glasgow de 15 e uma Pressão Arterial Sistólica de 105 mmHg. Qual a interpretação correta do qSOFA e a implicação clínica?", options: ["qSOFA = 2. O paciente tem sepse e necessita de transferência imediata para la UTI.", "qSOFA = 0. O paciente tem baixo risco de mortalidade e pode ser manejado de forma menos agressiva, com monitoramento de rotina.", "qSOFA = 1. O paciente tem risco intermediário, mas não o suficiente para justificar uma investigação aprofundada para disfunção orgânica.", "qSOFA = 0. Apesar do escore baixo, a presença de suspeita de infecção ainda exige monitoramento contínuo e reavaliação, pois a deterioração pode ser rápida."], correct: 3, feedback: ["Incorreto. O qSOFA é 0, pois nenhum critério (FR ≥ 22, Glasgow < 15, PAS ≤ 100) foi atingido.","Incorreto. Embora o risco imediato seja menor, a conduta não é apenas 'rotina'. A vigilância deve ser intensificada pois o quadro pode mudar.","Incorreto. O qSOFA é 0, não 1.","Correto. Um qSOFA de 0 indica menor risco de evolução desfavorável, mas NÃO exclui a possibilidade de Sepse. A principal mensagem do Sepsis-3 é que o qSOFA é uma ferramenta de triagem para identificar pacientes de ALTO risco, e um resultado negativo não significa 'alta segura'. O monitoramento contínuo é essencial."] },
+        { question: "5. Qual a mudança conceitual fundamental introduzida pelo Sepsis-3 que diferencia Sepse de SIRS?", options: ["A Sepse agora exige a presença de hipotensão que não responde a volume.", "O critério diagnóstico central da Sepse passou a ser a presença de disfunção orgânica causada por uma resposta desregulada à infecção.", "A SIRS foi completamente abolida como conceito e não deve mais ser utilizada na prática clínica para descrever estados inflamatórios.", "A definição de Sepse foi expandida para incluir qualquer paciente com 2 ou mais critérios de SIRS mais uma fonte de infecção confirmada."], correct: 1, feedback: ["Incorreto. Hipotensão refratária a volume define Choque Séptico, um subtipo de Sepse, não a Sepse em si.","Correto. A mudança de paradigma do Sepsis-2 (baseado em SIRS) para o Sepsis-3 foi o foco na 'disfunção orgânica'. A Sepse não é mais apenas infecção + inflamação; é a evidência de que a resposta do corpo está danificando os próprios órgãos.","Incorreto. O conceito de SIRS não foi abolido, mas seu papel no diagnóstico de sepse foi removido. Ele ainda pode ser usado para descrever estados inflamatórios não infecciosos (ex: pancreatite, trauma).","Incorreto. Esta era a definição antiga, baseada no Sepsis-2. O Sepsis-3 desvinculou o diagnóstico de sepse dos critérios de SIRS."] },
+        quizData[3], quizData[4],
+        { question: "3. A Coagulação Intravascular Disseminada (CIVD) é uma complicação temida da sepse. O que descreve o paradoxo fundamental da CIVD?", options: ["Ocorre uma trombocitose reativa seguida por uma plaquetopenia de consumo.", "Há uma ativação descontrolada da coagulação gerando trombose microvascular, que consome fatores de coagulação e plaquetas, resultando em hemorragia.", "O paciente desenvolve resistência à heparina e outros anticoagulantes.", "A cascata inflamatória inibe a produção de plaquetas na medula óssea, enquanto a trombina continua a ser gerada."], correct: 1, feedback: ["Incorreto. Não há uma fase de trombocitose; a plaquetopenia por consumo é o evento principal desde o início.","Correto. O paradoxo da CIVD é ser uma síndrome trombo-hemorrágica. A ativação massiva da coagulação forma microtrombos (isquemia), mas ao mesmo tempo consome todos os elementos de hemostasia (plaquetas, fatores), deixando o paciente incapaz de estancar sangramentos.","Incorreto. Embora a resposta a anticoagulantes possa ser complexa, o desenvolvimento de resistência não é o paradoxo fundamental da doença.","Incorreto. Embora possa haver alguma supressão medular, a principal causa da plaquetopenia é o consumo periférico massivo na formação de trombos."] },
+        { question: "4. Por que a hiperglicemia de estresse é particularmente deletéria em um paciente com sepse?", options: ["Porque aumenta o risco de hipoglicemia de rebote após o uso de insulina.", "Porque leva à formação de Produtos Finais de Glicação Avançada (AGEs), que são pró-inflamatórios, pró-trombóticos e pioram a disfunção imune.", "Porque causa diurese osmótica, agravando a hipovolemia e a disfunção renal.", "Porque indica uma falência pancreática, que é um sinal de péssimo prognóstico na sepse."], correct: 1, feedback: ["Incorreto. O risco de hipoglicemia é uma complicação do tratamento, não um efeito deletério direto da hiperglicemia em si.","Correto. A formação de AGEs é um mecanismo chave de dano. Os AGEs se ligam a receptores (RAGE), perpetuando a inflamação, aumentando o estresse oxidativo, causando mais disfunção endotelial e prejudicando a capacidade dos neutrófilos de combater a infecção.","Incorreto. Embora a diurese osmótica possa ocorrer e contribuir para a desidratação, o dano celular e inflamatório direto causado pelos AGEs é um mecanismo muito mais significativo e específico da gravidade na sepse.","Incorreto. A hiperglicemia de estresse na sepse é causada principalmente por hormônios contrarreguladores e resistência à insulina, não por falência pancreática."] },
+        { question: "5. Um paciente com sepse grave desenvolve hipotermia (<36°C) e leucopenia (<4.000/mm³). Qual a interpretação clínica mais acurada destes achados?", options: ["São sinais de uma resposta inflamatória atenuada e, portanto, de melhor prognóstico.", "Indicam uma provável infecção viral, que classicamente cursa com leucopenia.", "São sinais de mau prognóstico, sugerindo uma resposta imune exaurida, com consumo periférico massivo de leucócitos e colapso do sistema termorregulador.", "São artefatos laboratoriais comuns em pacientes graves e devem ser reconfirmados antes de qualquer mudança na conduta."], correct: 2, feedback: ["Incorreto. É o oposto. Estes são sinais de uma resposta desregulada e falha, associados a um prognóstico muito pior.","Incorreto. Embora algumas infecções virais causem leucopenia, no contexto de sepse bacteriana grave, a leucopenia é um sinal de exaustão medular ou consumo extremo, sendo um marcador de gravidade, não de etiologia.","Correto. Diferente da resposta 'clássica' de febre e leucocitose, a hipotermia e a leucopenia na sepse são sinais ominosos. Eles indicam que a resposta do hospedeiro está falhando e estão fortemente associados a maior mortalidade.","Incorreto. Embora a confirmação de exames críticos seja uma boa prática, esses achados são biologicamente plausíveis e bem descritos como marcadores de gravidade na sepse."] },
+        // Subtema: Manejo do Choque Séptico
+        { subsection: "Subtema: Manejo do Choque Séptico", question: "1. Um paciente de 80 kg com choque séptico (PA 80/40 mmHg, Lactato 5 mmol/L) necessita de ressuscitação volêmica inicial. Qual é a prescrição de fluidos MAIS adequada, de acordo com as diretrizes da Surviving Sepsis Campaign?", options: ["Administrar 500 mL de Ringer Lactato em 1 hora e reavaliar a resposta hemodinâmica.", "Iniciar imediatamente noradrenalina e titular para uma PAM ≥ 65 mmHg, antes de administrar volume.", "Administrar um bolus de 30 mL/kg de cristaloide (2400 mL) o mais rápido possível, idealmente nos primeiros 30-60 minutos.", "Administrar albumina a 5% na dose de 30 mL/kg, pois coloides são superiores a cristaloides na fase inicial."], correct: 2, feedback: ["Incorreto. 500 mL é um volume insuficiente para a ressuscitação inicial recomendada para um paciente de 80 kg com choque.","Incorreto. A ressuscitação volêmica deve ser iniciada antes ou em conjunto com os vasopressores. Iniciar vasopressores em um paciente com hipovolemia grave pode piorar a hipoperfusão tecidual.","Correto. A diretriz atual para o manejo inicial da hipoperfusão induzida pela sepse é a administração de, no mínimo, 30 mL/kg de cristaloide intravenoso. Para um paciente de 80 kg, isso equivale a 2400 mL, a serem infundidos rapidamente.","Incorreto. Estudos não mostraram superioridade dos coloides (albumina) sobre os cristaloides como fluido de primeira linha na sepse. Cristaloides (como Ringer Lactato) são a recomendação inicial."] },
+        { question: "2. Um paciente com choque séptico permanece hipotenso (PAM 55 mmHg) após receber 3 litros de Ringer Lactato. Qual é o vasopressor de primeira escolha e seu principal mecanismo de ação neste cenário?", options: ["Adrenalina, por seu potente efeito inotrópico (β-1) e vasoconstritor (α-1).", "Vasopressina, por agir em receptores V1, sendo particularmente eficaz em acidose.", "Noradrenalina, por seu potente efeito vasoconstritor (α-1) com efeito moderado na contratilidade cardíaca (β-1).", "Dopamina, por seu efeito dose-dependente, que em doses mais altas aumenta a resistência vascular periférica."], correct: 2, feedback: ["Incorreto. A adrenalina é geralmente uma droga de segunda linha, pois seu forte efeito β-1 pode causar taquicardia excessiva, arritmias e aumentar o lactato por vias metabólicas.","Incorreto. A vasopressina é um agente de segunda linha, tipicamente adicionado à noradrenalina em casos refratários. Não é a escolha inicial.","Correto. A Noradrenalina é o vasopressor de primeira escolha. Seu potente agonismo α-1 eleva a PAM de forma eficaz. Seu efeito β-1 moderado ajuda na contratilidade cardíaca sem os efeitos adversos proeminentes de outras catecolaminas.","Incorreto. A dopamina foi abandonada como primeira escolha devido ao maior risco de arritmias em comparação com a noradrenalina."] },
+        { question: "3. Um paciente em choque séptico refratário está recebendo altas doses de noradrenalina. Sua PAM está estável em 68 mmHg, mas ele apresenta extremidades frias, tempo de enchimento capilar prolongado e o lactato não está diminuindo. Um ecocardiograma à beira-leito revela disfunção ventricular esquerda grave. Qual terapia deve ser considerada neste momento?", options: ["Adicionar vasopressina para reduzir a necessidade de noradrenalina.", "Aumentar ainda mais a dose de noradrenalina para atingir uma PAM > 75 mmHg.", "Iniciar um agente inotrópico, como a dobutamina, para melhorar a contratilidade cardíaca e o débito cardíaco.", "Administrar uma dose de ataque de hidrocortisona para tratar uma provável insuficiência adrenal relativa."], correct: 2, feedback: ["Incorreto. Adicionar vasopressina ajudaria no componente de choque distributivo (vasodilatação), mas não resolveria o problema principal aqui, que é a falha da bomba cardíaca.","Incorreto. Aumentar a noradrenalina aumentaria ainda mais a pós-carga (resistência contra a qual o coração bombeia), o que poderia piorar o desempenho de um ventrículo já falido.","Correto. Este paciente exibe um perfil de choque cardiogênico sobreposto (miocardiopatia séptica). Com a PAM controlada, mas com sinais de baixo débito, a terapia indicada é adicionar um inotrópico como a Dobutamina, para aumentar a força de contração e melhorar a perfusão.","Incorreto. Embora a hidrocortisona possa ser considerada no choque refratário, ela não trata diretamente a disfunção miocárdica. A prioridade aqui é o suporte inotrópico."] },
+        { question: "4. A administração de hidrocortisona intravenosa é recomendada em qual cenário específico do choque séptico?", options: ["Em todos os pacientes com diagnóstico de choque séptico, para modular a resposta inflamatória.", "Apenas em pacientes que desenvolvem hipoglicemia, sugerindo insuficiência adrenal.", "Em pacientes com choque séptico refratário, definido pela necessidade contínua de vasopressores em altas doses para manter a perfusão.", "Somente após a confirmação de insuficiência adrenal por meio de um teste de estimulação com ACTH."], correct: 2, feedback: ["Incorreto. O uso rotineiro de corticoides em todos os pacientes com choque séptico não demonstrou benefício e pode aumentar os efeitos adversos.","Incorreto. A hipoglicemia não é o gatilho para o uso de corticoides nesta situação; o critério é a refratariedade hemodinâmica.","Correto. As diretrizes atuais recomendam o uso de corticoides (geralmente hidrocortisona 200 mg/dia) em pacientes com choque séptico que permanecem instáveis hemodinamicamente apesar de fluidos adequados e altas doses de vasopressores.","Incorreto. Esperar por um teste de estimulação com ACTH não é prático ou recomendado na situação de emergência do choque refratário. A decisão é clínica, baseada na falta de resposta ao tratamento padrão."] },
+        { question: "5. Qual a principal razão para a preferência do Ringer Lactato sobre a Solução Salina a 0,9% para ressuscitação volêmica em grandes volumes na sepse?", options: ["O Ringer Lactato contém potássio, que é crucial para a função cardíaca no paciente séptico.", "O lactato presente na solução serve como substrato energético para as células em hipóxia.", "A Solução Salina a 0,9% tem uma carga elevada de cloreto, que pode causar acidose metabólica hiperclorêmica e agravar a lesão renal.", "O Ringer Lactato é uma solução hipotônica, o que permite uma distribuição mais eficaz para o espaço intracelular."], correct: 2, feedback: ["Incorreto. A quantidade de potássio no Ringer Lactato é pequena (4 mEq/L) e não é a principal razão para sua escolha. A reposição de potássio, se necessária, é feita separadamente.","Incorreto. Este é um erro conceitual comum. O lactato na solução é o lactato de sódio, que é metabolizado pelo fígado a bicarbonato, atuando como um precursor de base para combater a acidose, não como uma fonte de energia significativa.","Correto. A Solução Salina a 0,9% tem uma concentração suprafisiológica de cloreto (154 mEq/L). Grandes volumes podem levar a acidose metabólica hiperclorêmica, que está associada a piores desfechos, incluindo maior lesão renal aguda. O Ringer Lactato é uma solução mais 'balanceada'.","Incorreto. Ringer Lactato é uma solução isotônica, não hipotônica. Soluções hipotônicas não são usadas para ressuscitação volêmica."] },
+        quizData[5],
+        { question: "2. O rastreio para Streptococcus agalactiae (GBS) é realizado com swab vaginal e retal entre 35 e 37 semanas. Qual é o principal objetivo da antibioticoprofilaxia intraparto (ex: Penicilina G) em gestantes com rastreio positivo?", options: ["Tratar a infecção urinária materna causada pelo GBS.", "Prevenir a endometrite pós-parto na mãe.", "Prevenir a sepse neonatal precoce, a principal complicação do GBS no recém-nascido.", "Erradicar a colonização materna pelo GBS de forma definitiva."], correct: 2, feedback: ["Incorreto. Embora o GBS possa causar ITU, a profilaxia intraparto não se destina a este fim. Uma ITU sintomática seria tratada com um curso completo de antibióticos, independentemente do status de colonização.","Incorreto. A profilaxia visa proteger o neonato, não prevenir infecções puerperais na mãe, embora possa ter algum efeito secundário.","Correto. O GBS é a principal causa de sepse e meningite em recém-nascidos na primeira semana de vida. A transmissão ocorre durante a passagem pelo canal de parto. A antibioticoprofilaxia durante o trabalho de parto visa diminuir a carga bacteriana e prevenir a infecção neonatal.","Incorreto. A antibioticoprofilaxia intraparto é transitória e não erradica a colonização. A mulher continuará a ser portadora do GBS após o parto."] },
+        { question: "3. Uma gestante HIV positiva faz uso regular da Terapia Antirretroviral Combinada (TARV) e apresenta carga viral indetectável no terceiro trimestre. Qual a importância fundamental deste achado para o feto?", options: ["Garante que o recém-nascido não precisará receber Zidovudina (AZT) profilática após o nascimento.", "Reduz o risco de transmissão vertical do HIV para menos de 1%, sendo a medida mais eficaz de prevenção.", "Permite que a amamentação seja realizada com segurança, desde que a mãe mantenha a adesão à TARV.", "Indica que a mãe desenvolveu imunidade contra o HIV, protegendo o feto passivamente."], correct: 1, feedback: ["Incorreto. O protocolo padrão ainda inclui a administração de AZT profilático ao recém-nascido, independentemente da carga viral materna, como uma camada adicional de segurança.","Correto. A medida mais importante para a prevenção da transmissão vertical é a supressão da replicação viral na mãe. Uma carga viral indetectável reduz o risco de transmissão de 25-30% para menos de 1%.","Incorreto. No Brasil e em muitos outros países, a amamentação é formalmente contraindicada para mulheres vivendo com HIV, mesmo com carga viral indetectável, devido a um risco residual de transmissão.","Incorreto. A TARV suprime o vírus, mas não leva à cura ou imunidade. A proteção do feto é resultado da baixa exposição ao vírus, não de anticorpos maternos protetores."] },
+        { question: "4. Uma gestante com 20 semanas de idade gestacional é diagnosticada com toxoplasmose aguda (confirmada por baixa avidez de IgG). O feto, após amniocentese, tem PCR positivo para Toxoplasma gondii. Qual é o esquema terapêutico MAIS indicado para a mãe neste momento?", options: ["Manter apenas Espiramicina até o parto, pois ela se concentra na placenta.", "Iniciar o esquema tríplice com Pirimetamina, Sulfadiazina e Ácido Folínico, pois a infecção fetal está confirmada e o período de organogênese já passou.", "Suspender todo o tratamento, pois uma vez que o feto está infectado, a terapia materna não tem mais benefício.", "Iniciar Ganciclovir, que tem melhor penetração no sistema nervoso central do feto."], correct: 1, feedback: ["Incorreto. A Espiramicina é usada para PREVENIR a transmissão para o feto. Uma vez que o feto já está infectado (PCR positivo), ela é ineficaz, pois não o trata adequadamente.","Correto. Com a infecção fetal confirmada e após o primeiro trimestre (período de maior risco teratogênico), o tratamento de escolha é o esquema tríplice, que atravessa a placenta e trata o feto, visando reduzir a gravidade das sequelas.","Incorreto. O tratamento materno é, na verdade, o tratamento fetal. Suspendê-lo seria abandonar o feto à progressão da doença.","Incorreto. Ganciclovir é um antiviral usado para tratar infecções por Citomegalovírus, não tem ação contra o Toxoplasma."] },
+        { question: "5. Uma criança de 2 anos, nascida de mãe que teve toxoplasmose aguda na gestação e foi tratada, comparece à consulta. A criança foi assintomática ao nascer e tratada por 1 ano. Qual é a principal complicação tardia que justifica o acompanhamento oftalmológico a longo prazo, mesmo após o tratamento?", options: ["O risco de desenvolver hidrocefalia por reativação de cistos cerebrais.", "A reativação de cistos latentes na retina, levando a cicatrizes e perda de visão (coriorretinite).", "O desenvolvimento de surdez neurossensorial.", "O risco aumentado de malignidades do sistema nervoso central."], correct: 1, feedback: ["Incorreto. Embora lesões neurológicas possam ocorrer, a reativação tardia causando hidrocefalia é extremamente rara. A complicação tardia mais comum e preocupante é ocular.","Correto. A maioria dos bebês com toxoplasmose congênita nasce assintomática. A principal sequela tardia é a reativação de cistos na retina anos depois, causando coriorretinite, que pode levar à perda de visão. Por isso, o acompanhamento oftalmológico deve ser mantido até a adolescência.","Incorreto. Surdez pode ser uma sequela da infecção congênita, mas não é a principal complicação tardia que se monitora por anos após o tratamento.","Incorreto. Não há associação estabelecida entre toxoplasmose congênita e malignidades do SNC."] },
+        quizData[6],
+        { question: "2. Uma gestante de 34 semanas é admitida com PA de 170/110 mmHg, cefaleia e visão turva. Os exames mostram: Plaquetas 80.000/mm³, TGO 250 U/L, LDH 700 U/L e esquizócitos no sangue periférico. Qual é o diagnóstico e qual a medida terapêutica que deve ser iniciada com MÁXIMA urgência para prevenir a complicação mais temida?", options: ["Diagnóstico: Pré-eclâmpsia grave. Medida: Iniciar Nifedipino para controle pressórico.", "Diagnóstico: Síndrome HELLP. Medida: Iniciar Sulfato de Magnésio para prevenção de convulsões (eclâmpsia).", "Diagnóstico: Eclâmpsia iminente. Medida: Preparar para cesariana de emergência como tratamento definitivo.", "Diagnóstico: Coagulação Intravascular Disseminada. Medida: Iniciar transfusão de plaquetas."], correct: 1, feedback: ["Incorreto. O diagnóstico é mais específico que Pré-eclâmpsia grave; é Síndrome HELLP. Além disso, embora o controle da PA seja vital, a prevenção da convulsão com Sulfato de Magnésio é a prioridade máxima diante dos sintomas neurológicos.","Correto. O quadro laboratorial (Hemólise, Enzimas Hepáticas Elevadas, Plaquetopenia) fecha o diagnóstico de Síndrome HELLP. Os sintomas neurológicos indicam risco iminente de convulsão (eclâmpsia). A medida mais urgente é a neuroproteção com Sulfato de Magnésio.","Incorreto. O parto é o tratamento definitivo, mas a estabilização materna com Sulfato de Magnésio deve ser iniciada ANTES de qualquer procedimento cirúrgico, para prevenir uma convulsão durante a indução anestésica ou a cirurgia.","Incorreto. Embora haja plaquetopenia e hemólise, o quadro é específico da Síndrome HELLP, não de uma CIVD generalizada. A transfusão de plaquetas só é indicada se houver sangramento ativo ou se o valor for muito baixo (<20.000) antes de um procedimento."] },
+        { question: "3. O Sulfato de Magnésio é a droga de escolha para a prevenção e tratamento da eclâmpsia. Qual é o seu principal mecanismo de ação neuroprotetor?", options: ["É um potente agente anti-hipertensivo que reduz a pressão de perfusão cerebral.", "Atua como antagonista do receptor NMDA no cérebro, diminuindo a excitabilidade neuronal e aumentando o limiar convulsivo.", "Causa diurese, reduzindo o edema cerebral associado à pré-eclâmpsia.", "Bloqueia os canais de cálcio no sistema nervoso central, induzindo um estado de sedação."], correct: 1, feedback: ["Incorreto. O Sulfato de Magnésio tem um efeito anti-hipertensivo fraco e inconstante. Seu benefício não vem da redução da PA.","Correto. Sua ação principal é no SNC. Ao bloquear os receptores NMDA (N-metil-D-aspartato) e causar vasodilatação cerebral, ele estabiliza as membranas neuronais e combate o vasoespasmo, reduzindo a hiperexcitabilidade que leva à convulsão.","Incorreto. A oligúria (diminuição da diurese) é um sinal de intoxicação por magnésio, pois ele é de excreção renal. Ele não causa diurese.","Incorreto. O Sulfato de Magnésio não é um sedativo. A paciente permanece alerta durante seu uso. A sonolência pode ser um sinal de intoxicação."] },
+        { question: "4. A presença de esquizócitos no esfregaço de sangue periférico de uma paciente com Síndrome HELLP é a marca registrada de qual processo fisiopatológico?", options: ["Supressão da medula óssea induzida por fatores antiangiogênicos.", "Destruição autoimune das hemácias no baço.", "Hemólise intravascular mecânica, onde as hemácias são fragmentadas ao passar por microvasos obstruídos por fibrina.", "Deficiência de Vitamina B12 e folato devido à alta demanda gestacional."], correct: 2, feedback: ["Incorreto. A medula óssea geralmente está hiperprodutiva, tentando compensar a destruição periférica de células sanguíneas.","Incorreto. A destruição não é autoimune (mediada por anticorpos) e não ocorre primariamente no baço. É um processo mecânico que ocorre dentro dos pequenos vasos sanguíneos.","Correto. Este processo é chamado de Anemia Hemolítica Microangiopática. A disfunção endotelial ativa a coagulação nos pequenos vasos, formando fios de fibrina. As hemácias são mecanicamente rasgadas ao passar por essa 'rede', gerando os esquizócitos.","Incorreto. A morfologia das hemácias na deficiência de B12/folato é de macrocitose, não de fragmentação."] },
+        { question: "5. Qual é o tratamento DEFINITIVO para a pré-eclâmpsia com sinais de gravidade e a Síndrome HELLP?", options: ["O controle rigoroso da pressão arterial com uma combinação de anti-hipertensivos.", "A administração contínua de Sulfato de Magnésio até a normalização dos exames laboratoriais.", "A interrupção da gestação (parto), que remove a placenta, a origem da doença.", "A plasmaférese para remover os fatores antiangiogênicos circulantes."], correct: 2, feedback: ["Incorreto. O controle da PA é uma medida de suporte para prevenir complicações maternas (como AVC), mas não trata a causa da doença.","Incorreto. O Sulfato de Magnésio é uma terapia profilática para convulsões, não é curativo. A doença continuaria a progredir se apenas ele fosse usado.","Correto. Todas as manifestações da pré-eclâmpsia/HELLP são causadas por fatores liberados pela placenta doente. Portanto, a única cura, o tratamento definitivo que interrompe a fisiopatologia, é a remoção da placenta através do parto.","Incorreto. A plasmaférese é um tratamento experimental e não é considerado o padrão-ouro ou definitivo."] },
+        quizData[7],
+        { question: "2. Por que o diabetes mellitus gestacional (DMG) tipicamente se manifesta e é rastreado no segundo ou terceiro trimestre da gestação, e não no início?", options: ["Porque o pâncreas fetal só começa a produzir insulina a partir da 20ª semana.", "Porque a placenta começa a produzir hormônios diabetogênicos (ex: lactogênio placentário humano - hPL) em níveis significativos a partir do 2º trimestre, causando resistência à insulina.", "Porque os hábitos alimentares da gestante tendem a piorar apenas na segunda metade da gestação.", "Porque o rastreio com teste de tolerância à glicose é perigoso para o feto no primeiro trimestre."], correct: 1, feedback: ["Incorreto. O desenvolvimento do DMG está relacionado à fisiologia materna (resistência à insulina), não à produção de insulina pelo feto.","Correto. A gestação é um estado de resistência fisiológica à insulina. Isso ocorre porque a placenta, a partir do segundo trimestre, secreta hormônios como o hPL, que têm efeito anti-insulínico. Em mulheres predispostas, o pâncreas não consegue compensar, levando à hiperglicemia.","Incorreto. Embora os hábitos possam mudar, a causa do DMG é hormonal e fisiológica, não primariamente comportamental.","Incorreto. O teste de tolerância à glicose é seguro em qualquer idade gestacional, mas não é custo-eficaz realizá-lo no primeiro trimestre, pois a resistência à insulina ainda não está totalmente estabelecida."] },
+        { question: "3. Qual dos seguintes anti-hipertensivos é ABSOLUTAMENTE contraindicado durante toda a gestação por ser teratogênico, causando malformações renais e cranianas?", options: ["Metildopa.", "Labetalol.", "Nifedipino de ação prolongada.", "Enalapril (inibidor da ECA)."], correct: 3, feedback: ["Incorreto. A Metildopa é o anti-hipertensivo de primeira linha e o mais estudado na gestação, considerado muito seguro.","Incorreto. O Labetalol é um betabloqueador amplamente utilizado e considerado seguro na gestação.","Incorreto. O Nifedipino de ação prolongada, um bloqueador de canal de cálcio, é uma opção segura para o controle da hipertensão na gestante.","Correto. Os inibidores da ECA (como Enalapril) e os BRAs (como Losartana) são categoria X na gestação. São absolutamente contraindicados por causarem a 'fetopatia por iECA/BRA', que inclui insuficiência renal fetal, oligodrâmnio e defeitos cranianos."] },
+        { question: "4. Uma gestante diabética tipo 1, em uso de insulina, pergunta por que ela não pode simplesmente tomar um antidiabético oral como a metformina. A explicação correta envolve qual princípio farmacocinético?", options: ["A metformina é menos eficaz que a insulina para controlar a glicemia na gestação.", "A insulina é uma molécula proteica grande que não atravessa a barreira placentária, sendo segura para o feto, enquanto a metformina a atravessa.", "A metformina causa hipoglicemia fetal grave, mesmo com a mãe em euglicemia.", "A insulina pode ser administrada de forma subcutânea, o que é mais conveniente para a gestante."], correct: 1, feedback: ["Incorreto. A metformina pode ser muito eficaz. A razão para a preferência pela insulina não é primariamente a eficácia, mas a segurança.","Correto. A segurança é o fator principal. A insulina, por ser uma molécula grande, não atravessa a placenta e não age no feto. A metformina atravessa a placenta, e embora seja cada vez mais usada em DMG, a insulina permanece como padrão-ouro pela sua segurança estabelecida.","Incorreto. A metformina não causa hipoglicemia diretamente; seu principal mecanismo é reduzir a resistência à insulina.","Incorreto. A conveniência não é o fator determinante. A segurança fetal é a principal consideração na escolha do tratamento."] },
+        { question: "5. Qual o principal risco para um recém-nascido macrossômico, filho de mãe com diabetes gestacional mal controlado, nas primeiras horas após o nascimento?", options: ["Hiperglicemia de rebote, devido à súbita ausência de insulina materna.", "Desconforto respiratório, pela imaturidade pulmonar induzida pela hiperinsulinemia.", "Hipoglicemia neonatal, pois o pâncreas fetal hipertrofiado continua a produzir grandes quantidades de insulina na ausência do substrato de glicose materno.", "Policitemia, levando a um risco aumentado de acidente vascular cerebral neonatal."], correct: 2, feedback: ["Incorreto. O problema é o oposto: o bebê tem excesso de sua própria insulina, não falta da insulina materna (que nunca atravessou a placenta). O risco é de hipoglicemia.","Incorreto. O desconforto respiratório também é um risco importante, pois a hiperinsulinemia fetal atrasa a maturação pulmonar. No entanto, a hipoglicemia é a complicação metabólica mais imediata, universal e potencialmente devastadora.","Correto. Durante a vida intrauterina, o feto está em estado de hiperinsulinismo crônico para lidar com a glicemia materna. Após o parto, o suprimento de glicose é cortado, mas seu pâncreas continua hiperfuncionante, levando a uma queda abrupta e perigosa da glicemia.","Incorreto. A policitemia (aumento de glóbulos vermelhos) também é uma complicação, mas a hipoglicemia é o risco mais agudo e característico nas primeiras horas de vida."] }
+    ];
+
+    const quizContainer = document.getElementById('quiz-container');
+    const scoreElement = document.getElementById('score');
+    const resetButton = document.getElementById('reset-btn');
+
+    let score = 0;
+    let answeredQuestions = 0;
+    
+    function renderQuiz() {
+        quizContainer.innerHTML = '';
+        let currentSection = "";
+        let currentSubsection = "";
+
+        allQuestions.forEach((qData, index) => {
+            qData.id = index;
+            
+            // Adiciona títulos de seção e subseção
+            if (qData.section && qData.section !== currentSection) {
+                currentSection = qData.section;
+                const sectionTitle = document.createElement('h2');
+                sectionTitle.className = 'text-2xl font-bold text-slate-700 mt-8 mb-4 pb-2 border-b-2 border-slate-300';
+                sectionTitle.textContent = currentSection;
+                quizContainer.appendChild(sectionTitle);
+            }
+            if (qData.subsection && qData.subsection !== currentSubsection) {
+                currentSubsection = qData.subsection;
+                const subsectionTitle = document.createElement('h3');
+                subsectionTitle.className = 'text-xl font-semibold text-slate-600 mt-6 mb-4';
+                subsectionTitle.textContent = currentSubsection;
+                quizContainer.appendChild(subsectionTitle);
+            }
+
+            const questionEl = document.createElement('div');
+            questionEl.className = 'bg-white p-6 rounded-xl shadow-md mb-6';
+            questionEl.id = `question-${index}`;
+            
+            const questionText = document.createElement('p');
+            questionText.className = 'text-lg font-semibold mb-5';
+            questionText.textContent = qData.question;
+            questionEl.appendChild(questionText);
+            
+            const optionsContainer = document.createElement('div');
+            optionsContainer.className = 'space-y-3';
+            qData.options.forEach((option, optionIndex) => {
+                const button = document.createElement('button');
+                button.className = 'option-btn w-full text-left p-4 bg-slate-50 border border-slate-200 rounded-lg hover:bg-sky-100 hover:border-sky-400';
+                button.textContent = `${String.fromCharCode(65 + optionIndex)}. ${option}`;
+                button.onclick = () => selectAnswer(index, optionIndex);
+                optionsContainer.appendChild(button);
+            });
+            
+            questionEl.appendChild(optionsContainer);
+
+            // Container para o feedback
+            const feedbackContainer = document.createElement('div');
+            feedbackContainer.id = `feedback-${index}`;
+            feedbackContainer.className = 'mt-4 feedback-enter'; // Inicialmente escondido
+            questionEl.appendChild(feedbackContainer);
+            
+            quizContainer.appendChild(questionEl);
+        });
+
+        updateScore();
+    }
+    
+    function selectAnswer(questionIndex, selectedOptionIndex) {
+        const qData = allQuestions[questionIndex];
+        const questionEl = document.getElementById(`question-${questionIndex}`);
+        const options = questionEl.querySelectorAll('.option-btn');
+        
+        // Desabilitar botões após a resposta
+        options.forEach(btn => btn.classList.add('disabled', 'cursor-not-allowed'));
+
+        const isCorrect = selectedOptionIndex === qData.correct;
+        if (isCorrect) {
+            score++;
+        }
+        answeredQuestions++;
+        
+        // Estilizar as opções
+        options[selectedOptionIndex].classList.add(isCorrect ? 'bg-green-200' : 'bg-red-200', 'border-transparent');
+        options[selectedOptionIndex].classList.remove('hover:bg-sky-100');
+
+        options[qData.correct].classList.add('bg-green-200', 'border-transparent', 'font-bold');
+        options[qData.correct].classList.remove('hover:bg-sky-100');
+
+        // Mostrar feedback
+        showFeedback(questionIndex);
+        updateScore();
+    }
+
+    function showFeedback(questionIndex) {
+        const qData = allQuestions[questionIndex];
+        const feedbackContainer = document.getElementById(`feedback-${questionIndex}`);
+        
+        feedbackContainer.innerHTML = ''; // Limpar feedback anterior
+        
+        const feedbackTitle = document.createElement('h4');
+        feedbackTitle.className = 'text-md font-bold mb-2 border-t pt-4 mt-4';
+        feedbackTitle.textContent = 'Análise das Alternativas:';
+        feedbackContainer.appendChild(feedbackTitle);
+        
+        const feedbackList = document.createElement('ul');
+        feedbackList.className = 'space-y-3';
+        
+        qData.options.forEach((option, index) => {
+            const isCorrectOption = index === qData.correct;
+            const item = document.createElement('li');
+            const colorClass = isCorrectOption ? 'bg-green-100 border-green-300' : 'bg-red-100 border-red-300';
+            
+            item.className = `p-3 rounded-md border-l-4 ${colorClass}`;
+            
+            const feedbackText = document.createElement('p');
+            const label = isCorrectOption ? 'Correto:' : 'Incorreto:';
+            feedbackText.innerHTML = `<strong class="${isCorrectOption ? 'text-green-800' : 'text-red-800'}">${String.fromCharCode(65+index)}) ${label}</strong> <span class="text-slate-700">${qData.feedback[index]}</span>`;
+            
+            item.appendChild(feedbackText);
+            feedbackList.appendChild(item);
+        });
+        
+        feedbackContainer.appendChild(feedbackList);
+
+        // Ativar a animação
+        requestAnimationFrame(() => {
+            feedbackContainer.classList.add('feedback-enter-active');
+        });
+    }
+
+    function updateScore() {
+        scoreElement.textContent = `Acertos: ${score} / ${allQuestions.length}`;
+    }
+    
+    function resetQuiz() {
+        score = 0;
+        answeredQuestions = 0;
+        renderQuiz();
+    }
+
+    resetButton.addEventListener('click', resetQuiz);
+
+    // Renderiza o quiz ao carregar a página
+    renderQuiz();
+    </script>
+
+</body>
+</html>
